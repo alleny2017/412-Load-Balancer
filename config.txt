@@ -1,0 +1,22 @@
+# Load Balancer Configuration File
+
+# Initial number of servers
+serverCount=10
+
+# Total simulation runtime (clock cycles)
+runtime=10000
+
+# Initial queue multiplier (queue starts as serverCount * this value)
+initialQueueMultiplier=100
+
+# Upper threshold for scaling up (queueSize > upperThreshold * serverCount)
+upperThreshold=5
+
+# Lower threshold for scaling down (queueSize < lowerThreshold * serverCount)
+lowerThreshold=2
+
+# Cooldown cycles before scaling again
+scaleCooldown=50
+
+# Probability of new request each cycle (0.0 - 1.0)
+arrivalProbability=0.33

@@ -1,0 +1,130 @@
+\doxysection{Web\+Server Class Reference}
+\hypertarget{classWebServer}{}\label{classWebServer}\index{WebServer@{WebServer}}
+
+
+Simulates a single web server responsible for processing requests.  
+
+
+
+
+{\ttfamily \#include $<$Web\+Server.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classWebServer_aab986dfb844507e1d226f537c9ce4e87}{Web\+Server}} (long long id)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classWebServer}{Web\+Server} with a given ID. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classWebServer_a3dc0403ae54b9072865b36a57d7fd6a7}{is\+Idle}} () const
+\begin{DoxyCompactList}\small\item\em Checks if the server is currently idle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classWebServer_a4b56881caf0fac2ff1c1761cd8f22cc3}{assign\+Request}} (const \mbox{\hyperlink{classRequest}{Request}} \&req)
+\begin{DoxyCompactList}\small\item\em Assigns a request to this server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classWebServer_a648e245ac5b5800142c52311ab280a84}{process\+One\+Cycle}} ()
+\begin{DoxyCompactList}\small\item\em Processes one clock cycle. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classWebServer_a391cfd210e74612dc4679553a78b4a1a}{is\+Finished}} () const
+\begin{DoxyCompactList}\small\item\em Checks if the current request has finished processing. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{classWebServer_aa7151072ea4c63008f96d82fb30175d9}{get\+Server\+ID}} () const
+\begin{DoxyCompactList}\small\item\em Returns the server ID. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Simulates a single web server responsible for processing requests. 
+
+The \doxylink{classWebServer}{Web\+Server} class represents an individual server in the load balancing simulation. Each server can process one \doxylink{classRequest}{Request} at a time. The server tracks how many clock cycles remain before the current request is finished.
+
+The \doxylink{classLoadBalancer}{Load\+Balancer} assigns requests to idle servers and advances them through processing using clock cycles. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classWebServer_aab986dfb844507e1d226f537c9ce4e87}\label{classWebServer_aab986dfb844507e1d226f537c9ce4e87} 
+\index{WebServer@{WebServer}!WebServer@{WebServer}}
+\index{WebServer@{WebServer}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{WebServer()}{WebServer()}}
+{\footnotesize\ttfamily Web\+Server\+::\+Web\+Server (\begin{DoxyParamCaption}\item[{long long}]{id }\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classWebServer}{Web\+Server} with a given ID. 
+
+Initializes the server with a unique identifier.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique server ID. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classWebServer_a4b56881caf0fac2ff1c1761cd8f22cc3}\label{classWebServer_a4b56881caf0fac2ff1c1761cd8f22cc3} 
+\index{WebServer@{WebServer}!assignRequest@{assignRequest}}
+\index{assignRequest@{assignRequest}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{assignRequest()}{assignRequest()}}
+{\footnotesize\ttfamily void Web\+Server\+::assign\+Request (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classRequest}{Request}} \&}]{req }\end{DoxyParamCaption})}
+
+
+
+Assigns a request to this server. 
+
+Sets the current request and initializes the remaining processing time.
+
+
+\begin{DoxyParams}{Parameters}
+{\em req} & The \doxylink{classRequest}{Request} object to process. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWebServer_aa7151072ea4c63008f96d82fb30175d9}\label{classWebServer_aa7151072ea4c63008f96d82fb30175d9} 
+\index{WebServer@{WebServer}!getServerID@{getServerID}}
+\index{getServerID@{getServerID}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{getServerID()}{getServerID()}}
+{\footnotesize\ttfamily long long Web\+Server\+::get\+Server\+ID (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Returns the server ID. 
+
+\begin{DoxyReturn}{Returns}
+The unique server identifier. 
+\end{DoxyReturn}
+\Hypertarget{classWebServer_a391cfd210e74612dc4679553a78b4a1a}\label{classWebServer_a391cfd210e74612dc4679553a78b4a1a} 
+\index{WebServer@{WebServer}!isFinished@{isFinished}}
+\index{isFinished@{isFinished}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{isFinished()}{isFinished()}}
+{\footnotesize\ttfamily bool Web\+Server\+::is\+Finished (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if the current request has finished processing. 
+
+\begin{DoxyReturn}{Returns}
+True if processing is complete, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classWebServer_a3dc0403ae54b9072865b36a57d7fd6a7}\label{classWebServer_a3dc0403ae54b9072865b36a57d7fd6a7} 
+\index{WebServer@{WebServer}!isIdle@{isIdle}}
+\index{isIdle@{isIdle}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{isIdle()}{isIdle()}}
+{\footnotesize\ttfamily bool Web\+Server\+::is\+Idle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if the server is currently idle. 
+
+A server is considered idle if it is not processing a request.
+
+\begin{DoxyReturn}{Returns}
+True if the server is idle, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classWebServer_a648e245ac5b5800142c52311ab280a84}\label{classWebServer_a648e245ac5b5800142c52311ab280a84} 
+\index{WebServer@{WebServer}!processOneCycle@{processOneCycle}}
+\index{processOneCycle@{processOneCycle}!WebServer@{WebServer}}
+\doxysubsubsection{\texorpdfstring{processOneCycle()}{processOneCycle()}}
+{\footnotesize\ttfamily void Web\+Server\+::process\+One\+Cycle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Processes one clock cycle. 
+
+Decrements the remaining processing time if a request is active. When the remaining time reaches zero, the request is complete. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Web\+Server.\+h\item 
+Web\+Server.\+cpp\end{DoxyCompactItemize}

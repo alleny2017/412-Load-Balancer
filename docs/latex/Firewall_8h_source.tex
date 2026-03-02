@@ -1,0 +1,20 @@
+\doxysection{Firewall.\+h}
+\hypertarget{Firewall_8h_source}{}\label{Firewall_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FIREWALL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FIREWALL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classFirewall}{Firewall}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \ \ std::vector<long\ long>\ blockedIPs;}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ blockIP(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ ip);}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{bool}\ isBlocked(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ ip)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00017\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

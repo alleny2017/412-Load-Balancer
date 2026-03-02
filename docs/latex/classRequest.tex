@@ -1,0 +1,200 @@
+\doxysection{Request Class Reference}
+\hypertarget{classRequest}{}\label{classRequest}\index{Request@{Request}}
+
+
+Represents a single web request handled by the \doxylink{classLoadBalancer}{Load\+Balancer}.  
+
+
+
+
+{\ttfamily \#include $<$Request.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRequest_afaf8d8928de7ffff8a3767589489bd33}{Request}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRequest_abe301fc1b6fe0e4a8ef7547a8220cc80}{Request}} (long long id, long long in, long long out, int time, char type)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{classRequest_a6589c24d967f6471271e312a1ee88ea3}{get\+Request\+ID}} () const
+\begin{DoxyCompactList}\small\item\em Gets the request ID. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{classRequest_a2b5cfadbfa1814f9f20aafb456e50d84}{get\+IPIn}} () const
+\begin{DoxyCompactList}\small\item\em Gets the source IP address. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{classRequest_a892a9f16e66abb2c804d8fe9ecb87574}{get\+IPOut}} () const
+\begin{DoxyCompactList}\small\item\em Gets the destination IP address. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classRequest_a36c6f7707de43dee741d072c798c882e}{get\+Processing\+Time}} () const
+\begin{DoxyCompactList}\small\item\em Gets the processing time. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{classRequest_a543cfe98d09b712ffcfe95f3322fa5ba}{get\+Job\+Type}} () const
+\begin{DoxyCompactList}\small\item\em Gets the job type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static long long \mbox{\hyperlink{classRequest_aa534db6219852cc72f81b40ec8b1a140}{generate\+Random\+IP}} ()
+\begin{DoxyCompactList}\small\item\em Generates a random IP address. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{classRequest_ac55d64fb0f2e4508fcd92d2954c4d900}{generate\+Random\+Processing\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Generates a random processing time. \end{DoxyCompactList}\item 
+static char \mbox{\hyperlink{classRequest_a50b085821c9712d5110091f5ce78dcf2}{generate\+Random\+Job\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Generates a random job type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a single web request handled by the \doxylink{classLoadBalancer}{Load\+Balancer}. 
+
+The \doxylink{classRequest}{Request} class models an incoming web request in the load balancing simulation. Each request contains\+:
+\begin{DoxyItemize}
+\item A unique request ID
+\item An incoming IP address
+\item An outgoing IP address
+\item A processing time (measured in clock cycles)
+\item A job type (\textquotesingle{}P\textquotesingle{} for Processing, \textquotesingle{}S\textquotesingle{} for Streaming)
+\end{DoxyItemize}
+
+Requests are generated randomly by the \doxylink{classLoadBalancer}{Load\+Balancer} and assigned to available \doxylink{classWebServer}{Web\+Server} instances for processing. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classRequest_afaf8d8928de7ffff8a3767589489bd33}\label{classRequest_afaf8d8928de7ffff8a3767589489bd33} 
+\index{Request@{Request}!Request@{Request}}
+\index{Request@{Request}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{Request()}{Request()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Request\+::\+Request (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes all numeric values to 0 and job\+Type to \textquotesingle{}P\textquotesingle{}. \Hypertarget{classRequest_abe301fc1b6fe0e4a8ef7547a8220cc80}\label{classRequest_abe301fc1b6fe0e4a8ef7547a8220cc80} 
+\index{Request@{Request}!Request@{Request}}
+\index{Request@{Request}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{Request()}{Request()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Request\+::\+Request (\begin{DoxyParamCaption}\item[{long long}]{id,  }\item[{long long}]{in,  }\item[{long long}]{out,  }\item[{int}]{time,  }\item[{char}]{type }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique request ID \\
+\hline
+{\em in} & Source IP address \\
+\hline
+{\em out} & Destination IP address \\
+\hline
+{\em time} & Processing time in clock cycles \\
+\hline
+{\em type} & Job type (\textquotesingle{}P\textquotesingle{} or \textquotesingle{}S\textquotesingle{}) \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRequest_aa534db6219852cc72f81b40ec8b1a140}\label{classRequest_aa534db6219852cc72f81b40ec8b1a140} 
+\index{Request@{Request}!generateRandomIP@{generateRandomIP}}
+\index{generateRandomIP@{generateRandomIP}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{generateRandomIP()}{generateRandomIP()}}
+{\footnotesize\ttfamily long long Request\+::generate\+Random\+IP (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Generates a random IP address. 
+
+\begin{DoxyReturn}{Returns}
+Randomly generated IP value. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a50b085821c9712d5110091f5ce78dcf2}\label{classRequest_a50b085821c9712d5110091f5ce78dcf2} 
+\index{Request@{Request}!generateRandomJobType@{generateRandomJobType}}
+\index{generateRandomJobType@{generateRandomJobType}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{generateRandomJobType()}{generateRandomJobType()}}
+{\footnotesize\ttfamily char Request\+::generate\+Random\+Job\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Generates a random job type. 
+
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}P\textquotesingle{} or \textquotesingle{}S\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{classRequest_ac55d64fb0f2e4508fcd92d2954c4d900}\label{classRequest_ac55d64fb0f2e4508fcd92d2954c4d900} 
+\index{Request@{Request}!generateRandomProcessingTime@{generateRandomProcessingTime}}
+\index{generateRandomProcessingTime@{generateRandomProcessingTime}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{generateRandomProcessingTime()}{generateRandomProcessingTime()}}
+{\footnotesize\ttfamily int Request\+::generate\+Random\+Processing\+Time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Generates a random processing time. 
+
+\begin{DoxyReturn}{Returns}
+Random processing time within defined bounds. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a2b5cfadbfa1814f9f20aafb456e50d84}\label{classRequest_a2b5cfadbfa1814f9f20aafb456e50d84} 
+\index{Request@{Request}!getIPIn@{getIPIn}}
+\index{getIPIn@{getIPIn}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{getIPIn()}{getIPIn()}}
+{\footnotesize\ttfamily long long Request\+::get\+IPIn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the source IP address. 
+
+\begin{DoxyReturn}{Returns}
+Incoming IP address. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a892a9f16e66abb2c804d8fe9ecb87574}\label{classRequest_a892a9f16e66abb2c804d8fe9ecb87574} 
+\index{Request@{Request}!getIPOut@{getIPOut}}
+\index{getIPOut@{getIPOut}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{getIPOut()}{getIPOut()}}
+{\footnotesize\ttfamily long long Request\+::get\+IPOut (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the destination IP address. 
+
+\begin{DoxyReturn}{Returns}
+Outgoing IP address. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a543cfe98d09b712ffcfe95f3322fa5ba}\label{classRequest_a543cfe98d09b712ffcfe95f3322fa5ba} 
+\index{Request@{Request}!getJobType@{getJobType}}
+\index{getJobType@{getJobType}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{getJobType()}{getJobType()}}
+{\footnotesize\ttfamily char Request\+::get\+Job\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the job type. 
+
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}P\textquotesingle{} for Processing or \textquotesingle{}S\textquotesingle{} for Streaming. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a36c6f7707de43dee741d072c798c882e}\label{classRequest_a36c6f7707de43dee741d072c798c882e} 
+\index{Request@{Request}!getProcessingTime@{getProcessingTime}}
+\index{getProcessingTime@{getProcessingTime}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{getProcessingTime()}{getProcessingTime()}}
+{\footnotesize\ttfamily int Request\+::get\+Processing\+Time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the processing time. 
+
+\begin{DoxyReturn}{Returns}
+Processing time in clock cycles. 
+\end{DoxyReturn}
+\Hypertarget{classRequest_a6589c24d967f6471271e312a1ee88ea3}\label{classRequest_a6589c24d967f6471271e312a1ee88ea3} 
+\index{Request@{Request}!getRequestID@{getRequestID}}
+\index{getRequestID@{getRequestID}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{getRequestID()}{getRequestID()}}
+{\footnotesize\ttfamily long long Request\+::get\+Request\+ID (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the request ID. 
+
+\begin{DoxyReturn}{Returns}
+The unique request ID. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Request.\+h\item 
+Request.\+cpp\end{DoxyCompactItemize}

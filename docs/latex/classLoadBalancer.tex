@@ -1,0 +1,236 @@
+\doxysection{Load\+Balancer Class Reference}
+\hypertarget{classLoadBalancer}{}\label{classLoadBalancer}\index{LoadBalancer@{LoadBalancer}}
+
+
+Manages incoming requests and distributes them across \doxylink{classWebServer}{Web\+Server} instances.  
+
+
+
+
+{\ttfamily \#include $<$Load\+Balancer.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLoadBalancer_a41456019644f68fba35793776cc2b1c8}{Load\+Balancer}} (int initial\+Servers)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classLoadBalancer}{Load\+Balancer} with an initial number of servers. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_adc5b830b2a7c7da382ea1485c2ed7020}{add\+Request}} (const \mbox{\hyperlink{classRequest}{Request}} \&req)
+\begin{DoxyCompactList}\small\item\em Adds a request to the queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a8ece97d3f99b094b71d7432d308823fe}{generate\+Random\+Request}} (long long id)
+\begin{DoxyCompactList}\small\item\em Generates a random request and enqueues it. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a6bce6a222885011f395aaa71fcd72bfd}{process\+Cycle}} ()
+\begin{DoxyCompactList}\small\item\em Advances the simulation by one clock cycle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a27ac46f6a79556fda93e49dfc3b9d041}{scale\+Servers}} ()
+\begin{DoxyCompactList}\small\item\em Dynamically scales the number of servers based on current load. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a32f3f33a319622cf83b41cb9fcd09d3c}{add\+Server}} ()
+\begin{DoxyCompactList}\small\item\em Adds one new \doxylink{classWebServer}{Web\+Server} to the active server list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a2f77281d168914e6bbe1857a0cd84d25}{remove\+Server}} ()
+\begin{DoxyCompactList}\small\item\em Removes one \doxylink{classWebServer}{Web\+Server} from the active server list. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLoadBalancer_ad2b3d3c28b4aef4bc64f6a9429e3e95c}{get\+Queue\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Returns the current queue size. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLoadBalancer_a8e5a0eccaac6614b0df556f5972eb271}{get\+Server\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the current number of active servers. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoadBalancer_a2b45d497ec95cee6172af0ef2adc397c}{print\+Summary}} () const
+\begin{DoxyCompactList}\small\item\em Prints a summary of the simulation results. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLoadBalancer_a1ce07e8d16f5503747d7f95b54c20030}{get\+Max\+Queue\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Gets the maximum (peak) queue size observed. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLoadBalancer_a8e4a776f84084eb87ba6009fd633b9a1}{get\+Scale\+Up\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Gets the number of times the load balancer scaled up. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLoadBalancer_addaa90782ac81d5aa3ab02024b629839}{get\+Scale\+Down\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Gets the number of times the load balancer scaled down. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages incoming requests and distributes them across \doxylink{classWebServer}{Web\+Server} instances. 
+
+The \doxylink{classLoadBalancer}{Load\+Balancer} class simulates a real-\/world load balancer by maintaining a queue of \doxylink{classRequest}{Request} objects and assigning them to available \doxylink{classWebServer}{Web\+Server} objects for processing. It also supports dynamic scaling of the number of servers based on queue load, using upper/lower thresholds and a cooldown to prevent constant scaling.
+
+In addition, the load balancer tracks statistics such as\+:
+\begin{DoxyItemize}
+\item total processed requests
+\item maximum (peak) queue size
+\item how many times the system scaled up/down 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLoadBalancer_a41456019644f68fba35793776cc2b1c8}\label{classLoadBalancer_a41456019644f68fba35793776cc2b1c8} 
+\index{LoadBalancer@{LoadBalancer}!LoadBalancer@{LoadBalancer}}
+\index{LoadBalancer@{LoadBalancer}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{LoadBalancer()}{LoadBalancer()}}
+{\footnotesize\ttfamily Load\+Balancer\+::\+Load\+Balancer (\begin{DoxyParamCaption}\item[{int}]{initial\+Servers }\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classLoadBalancer}{Load\+Balancer} with an initial number of servers. 
+
+Initializes the simulation clock and creates the specified number of \doxylink{classWebServer}{Web\+Server} instances.
+
+
+\begin{DoxyParams}{Parameters}
+{\em initial\+Servers} & Number of servers to start with. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLoadBalancer_adc5b830b2a7c7da382ea1485c2ed7020}\label{classLoadBalancer_adc5b830b2a7c7da382ea1485c2ed7020} 
+\index{LoadBalancer@{LoadBalancer}!addRequest@{addRequest}}
+\index{addRequest@{addRequest}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{addRequest()}{addRequest()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::add\+Request (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classRequest}{Request}} \&}]{req }\end{DoxyParamCaption})}
+
+
+
+Adds a request to the queue. 
+
+If a firewall is used to filter traffic, the request may be accepted or rejected depending on firewall rules (implementation-\/dependent).
+
+
+\begin{DoxyParams}{Parameters}
+{\em req} & The request to enqueue. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classLoadBalancer_a32f3f33a319622cf83b41cb9fcd09d3c}\label{classLoadBalancer_a32f3f33a319622cf83b41cb9fcd09d3c} 
+\index{LoadBalancer@{LoadBalancer}!addServer@{addServer}}
+\index{addServer@{addServer}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{addServer()}{addServer()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::add\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Adds one new \doxylink{classWebServer}{Web\+Server} to the active server list. 
+
+Allocates a new \doxylink{classWebServer}{Web\+Server} dynamically, assigns it a unique ID, and stores the pointer in the servers vector. \Hypertarget{classLoadBalancer_a8ece97d3f99b094b71d7432d308823fe}\label{classLoadBalancer_a8ece97d3f99b094b71d7432d308823fe} 
+\index{LoadBalancer@{LoadBalancer}!generateRandomRequest@{generateRandomRequest}}
+\index{generateRandomRequest@{generateRandomRequest}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{generateRandomRequest()}{generateRandomRequest()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::generate\+Random\+Request (\begin{DoxyParamCaption}\item[{long long}]{id }\end{DoxyParamCaption})}
+
+
+
+Generates a random request and enqueues it. 
+
+Uses \doxylink{classRequest}{Request} helper functions to generate random IP addresses, processing time, and job type.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The request ID to assign to the generated request. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classLoadBalancer_a1ce07e8d16f5503747d7f95b54c20030}\label{classLoadBalancer_a1ce07e8d16f5503747d7f95b54c20030} 
+\index{LoadBalancer@{LoadBalancer}!getMaxQueueSize@{getMaxQueueSize}}
+\index{getMaxQueueSize@{getMaxQueueSize}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{getMaxQueueSize()}{getMaxQueueSize()}}
+{\footnotesize\ttfamily int Load\+Balancer\+::get\+Max\+Queue\+Size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the maximum (peak) queue size observed. 
+
+\begin{DoxyReturn}{Returns}
+Peak queue size. 
+\end{DoxyReturn}
+\Hypertarget{classLoadBalancer_ad2b3d3c28b4aef4bc64f6a9429e3e95c}\label{classLoadBalancer_ad2b3d3c28b4aef4bc64f6a9429e3e95c} 
+\index{LoadBalancer@{LoadBalancer}!getQueueSize@{getQueueSize}}
+\index{getQueueSize@{getQueueSize}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{getQueueSize()}{getQueueSize()}}
+{\footnotesize\ttfamily int Load\+Balancer\+::get\+Queue\+Size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Returns the current queue size. 
+
+\begin{DoxyReturn}{Returns}
+Number of requests waiting in the queue. 
+\end{DoxyReturn}
+\Hypertarget{classLoadBalancer_addaa90782ac81d5aa3ab02024b629839}\label{classLoadBalancer_addaa90782ac81d5aa3ab02024b629839} 
+\index{LoadBalancer@{LoadBalancer}!getScaleDownCount@{getScaleDownCount}}
+\index{getScaleDownCount@{getScaleDownCount}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{getScaleDownCount()}{getScaleDownCount()}}
+{\footnotesize\ttfamily int Load\+Balancer\+::get\+Scale\+Down\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the number of times the load balancer scaled down. 
+
+\begin{DoxyReturn}{Returns}
+Scale-\/down count. 
+\end{DoxyReturn}
+\Hypertarget{classLoadBalancer_a8e4a776f84084eb87ba6009fd633b9a1}\label{classLoadBalancer_a8e4a776f84084eb87ba6009fd633b9a1} 
+\index{LoadBalancer@{LoadBalancer}!getScaleUpCount@{getScaleUpCount}}
+\index{getScaleUpCount@{getScaleUpCount}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{getScaleUpCount()}{getScaleUpCount()}}
+{\footnotesize\ttfamily int Load\+Balancer\+::get\+Scale\+Up\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the number of times the load balancer scaled up. 
+
+\begin{DoxyReturn}{Returns}
+Scale-\/up count. 
+\end{DoxyReturn}
+\Hypertarget{classLoadBalancer_a8e5a0eccaac6614b0df556f5972eb271}\label{classLoadBalancer_a8e5a0eccaac6614b0df556f5972eb271} 
+\index{LoadBalancer@{LoadBalancer}!getServerCount@{getServerCount}}
+\index{getServerCount@{getServerCount}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{getServerCount()}{getServerCount()}}
+{\footnotesize\ttfamily int Load\+Balancer\+::get\+Server\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Returns the current number of active servers. 
+
+\begin{DoxyReturn}{Returns}
+Number of servers currently in the servers vector. 
+\end{DoxyReturn}
+\Hypertarget{classLoadBalancer_a2b45d497ec95cee6172af0ef2adc397c}\label{classLoadBalancer_a2b45d497ec95cee6172af0ef2adc397c} 
+\index{LoadBalancer@{LoadBalancer}!printSummary@{printSummary}}
+\index{printSummary@{printSummary}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{printSummary()}{printSummary()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::print\+Summary (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Prints a summary of the simulation results. 
+
+Typically includes total cycles, total processed requests, remaining queue size, and final server count, plus any additional tracked metrics. \Hypertarget{classLoadBalancer_a6bce6a222885011f395aaa71fcd72bfd}\label{classLoadBalancer_a6bce6a222885011f395aaa71fcd72bfd} 
+\index{LoadBalancer@{LoadBalancer}!processCycle@{processCycle}}
+\index{processCycle@{processCycle}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{processCycle()}{processCycle()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::process\+Cycle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Advances the simulation by one clock cycle. 
+
+Typically performs tasks such as\+:
+\begin{DoxyItemize}
+\item Assigning queued requests to idle servers
+\item Processing one cycle on each server
+\item Updating statistics (e.\+g., total\+Processed, max\+Queue\+Size)
+\item Triggering dynamic scaling decisions 
+\end{DoxyItemize}\Hypertarget{classLoadBalancer_a2f77281d168914e6bbe1857a0cd84d25}\label{classLoadBalancer_a2f77281d168914e6bbe1857a0cd84d25} 
+\index{LoadBalancer@{LoadBalancer}!removeServer@{removeServer}}
+\index{removeServer@{removeServer}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{removeServer()}{removeServer()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::remove\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Removes one \doxylink{classWebServer}{Web\+Server} from the active server list. 
+
+Deletes the last server pointer in the servers vector and removes it, as long as at least one server remains (implementation-\/dependent). \Hypertarget{classLoadBalancer_a27ac46f6a79556fda93e49dfc3b9d041}\label{classLoadBalancer_a27ac46f6a79556fda93e49dfc3b9d041} 
+\index{LoadBalancer@{LoadBalancer}!scaleServers@{scaleServers}}
+\index{scaleServers@{scaleServers}!LoadBalancer@{LoadBalancer}}
+\doxysubsubsection{\texorpdfstring{scaleServers()}{scaleServers()}}
+{\footnotesize\ttfamily void Load\+Balancer\+::scale\+Servers (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Dynamically scales the number of servers based on current load. 
+
+Uses queue size and server count with upper/lower thresholds to decide whether to add or remove a server. A cooldown is applied to prevent rapid scaling. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Load\+Balancer.\+h\item 
+Load\+Balancer.\+cpp\end{DoxyCompactItemize}
